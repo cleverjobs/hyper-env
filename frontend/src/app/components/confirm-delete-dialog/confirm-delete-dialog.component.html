@@ -1,0 +1,29 @@
+<div class="confirm-dialog">
+  <h2 mat-dialog-title>
+    <mat-icon class="warning-icon">warning</mat-icon>
+    {{ data.title }}
+  </h2>
+  
+  <mat-dialog-content>
+    <p class="main-message">{{ data.message }}</p>
+    <div *ngIf="data.itemName" class="item-preview">
+      <div class="item-label">Note Title:</div>
+      <div class="item-name">{{ data.itemName }}</div>
+    </div>
+    <div class="warning-section">
+      <mat-icon class="warning-small">info</mat-icon>
+      <span class="warning-text">This action cannot be undone.</span>
+    </div>
+  </mat-dialog-content>
+  
+  <mat-dialog-actions align="end">
+    <button mat-button (click)="onCancel()" class="cancel-btn">
+      <mat-icon>close</mat-icon>
+      Cancel
+    </button>
+    <button mat-raised-button color="warn" (click)="onConfirm()" class="delete-btn">
+      <mat-icon>delete_forever</mat-icon>
+      Delete Note
+    </button>
+  </mat-dialog-actions>
+</div>

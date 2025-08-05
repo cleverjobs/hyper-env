@@ -39,22 +39,44 @@
 
   <!-- Notes list -->
   <div class="notes-list">
-    <mat-card *ngFor="let note of notes; trackBy: trackByFn" class="note-card">
+    <mat-card *ngFor="let note of notes; trackBy: trackByFn" class="note-card" [class.editing-mode]="isEditing(note)">
       <mat-card-header>
         <mat-icon mat-card-avatar>sticky_note_2</mat-icon>
-        <mat-card-title>{{ note.title }}</mat-card-title>
+        <mat-card-title *ngIf="!isEditing(note)">{{ note.title }}</mat-card-title>
+        <mat-card-title *ngIf="isEditing(note)">
+          <mat-form-field appearance="outline" class="edit-title-field">
+            <mat-label>Edit Title</mat-label>
+            <input matInput [(ngModel)]="editingNote!.title" placeholder="Enter note title">
+          </mat-form-field>
+        </mat-card-title>
         <mat-card-subtitle>Note #{{ note.id }}</mat-card-subtitle>
       </mat-card-header>
       <mat-card-content>
-        <p>{{ note.content }}</p>
+        <p *ngIf="!isEditing(note)">{{ note.content }}</p>
+        <mat-form-field *ngIf="isEditing(note)" appearance="outline" class="edit-content-field">
+          <mat-label>Edit Content</mat-label>
+          <textarea matInput [(ngModel)]="editingNote!.content" placeholder="Enter note content" rows="4"></textarea>
+        </mat-form-field>
       </mat-card-content>
       <mat-card-actions align="end">
-        <button mat-icon-button color="primary" matTooltip="Edit note">
-          <mat-icon>edit</mat-icon>
-        </button>
-        <button mat-icon-button color="warn" matTooltip="Delete note">
-          <mat-icon>delete</mat-icon>
-        </button>
+        <ng-container *ngIf="!isEditing(note)">
+          <button mat-icon-button color="primary" matTooltip="Edit note" (click)="editNote(note)">
+            <mat-icon>edit</mat-icon>
+          </button>
+          <button mat-icon-button color="warn" matTooltip="Delete note" (click)="deleteNote(note)">
+            <mat-icon>delete</mat-icon>
+          </button>
+        </ng-container>
+        <div *ngIf="isEditing(note)" class="edit-actions">
+          <button mat-raised-button class="save-btn" (click)="updateNote()" [disabled]="!editingNote?.title || !editingNote?.content">
+            <mat-icon>check_circle</mat-icon>
+            Save Changes
+          </button>
+          <button mat-button class="cancel-btn" (click)="cancelEdit()">
+            <mat-icon>cancel</mat-icon>
+            Cancel
+          </button>
+        </div>
       </mat-card-actions>
     </mat-card>
 

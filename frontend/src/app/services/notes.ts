@@ -17,5 +17,12 @@ export class NotesService {
   createNote(note: Omit<Note, 'id'>): Observable<Note> {
     return this.http.post<Note>(`${this.API_BASE}/notes/`, note);
   }
-  // (Similarly, you could add updateNote and deleteNote methods)
+
+  updateNote(id: number, note: Omit<Note, 'id'>): Observable<Note> {
+    return this.http.put<Note>(`${this.API_BASE}/notes/${id}`, note);
+  }
+
+  deleteNote(id: number): Observable<any> {
+    return this.http.delete(`${this.API_BASE}/notes/${id}`);
+  }
 }
