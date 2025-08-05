@@ -1,0 +1,100 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "docker:db:start",
+      "type": "shell",
+      "command": "set -a && source .env && set +a && ./run_postgres.zsh",
+      "problemMatcher": []
+    },
+    {
+      "label": "docker:test:connectivity",
+      "type": "shell",
+      "command": "docker exec -it notes-postgres psql -U notes_user -d notes_db -c '\\dt'",
+      "problemMatcher": []
+    },
+    {
+      "label": "docker:volume:remove",
+      "type": "shell",
+      "command": "docker volume rm notes_pgdata",
+      "problemMatcher": []
+    },
+    {
+      "label": "python:pip:upgrade",
+      "type": "shell",
+      "command": "source .venv/bin/activate && pip install --upgrade pip",
+      "problemMatcher": []
+    },
+    {
+      "label": "python:pip:install",
+      "type": "shell",
+      "command": "source .venv/bin/activate && pip install fastapi uvicorn sqlalchemy psycopg2-binary && pip freeze > requirements.txt",
+      "problemMatcher": []
+    },
+    {
+      "label": "python:backend:dev",
+      "type": "shell",
+      "command": "source ${workspaceFolder}/backend/.venv/bin/activate && uvicorn main:app --reload",
+      "options": {
+        "cwd": "${workspaceFolder}/backend"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "chrome:swagger:open",
+      "type": "shell",
+      "command": "open -a 'Google Chrome' http://127.0.0.1:8000/docs",
+      "problemMatcher": []
+    },
+    {
+      "label": "angular:port:reset",
+      "type": "shell",
+      "command": "lsof -ti:4200 | xargs kill -9",
+      "problemMatcher": []
+    },
+    {
+      "label": "angular:frontend:dev",
+      "type": "shell",
+      "command": "source ~/.nvm/nvm.sh && nvm use 20.19.0 && npm start",
+      "isBackground": true,
+      "options": {
+        "cwd": "${workspaceFolder}/frontend"
+      },
+      "problemMatcher": {
+        "owner": "typescript",
+        "pattern": "$tsc",
+        "background": {
+          "activeOnStart": true,
+          "beginsPattern": {
+            "regexp": "(.*?)"
+          },
+          "endsPattern": {
+            "regexp": "bundle generation complete"
+          }
+        }
+      }
+    },
+    {
+      "label": "angular:frontend:test",
+      "type": "shell",
+      "command": "source ~/.nvm/nvm.sh && nvm use 20.19.0 && npm test",
+      "isBackground": true,
+      "options": {
+        "cwd": "${workspaceFolder}/frontend"
+      },
+      "problemMatcher": {
+        "owner": "typescript",
+        "pattern": "$tsc",
+        "background": {
+          "activeOnStart": true,
+          "beginsPattern": {
+            "regexp": "(.*?)"
+          },
+          "endsPattern": {
+            "regexp": "bundle generation complete"
+          }
+        }
+      }
+    }
+  ]
+}

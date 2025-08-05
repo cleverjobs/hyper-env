@@ -1,0 +1,14 @@
+.main-content {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+app-dashboard {
+  margin-bottom: 20px;
+}
+
+app-notes {
+  margin-bottom: 20px;
+}
